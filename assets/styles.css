@@ -2238,3 +2238,10 @@ a { color: inherit; text-decoration: none; }
   .record-grid input,
   .record-grid textarea { border: 0; border-bottom: 1px solid #888; border-radius: 0; }
 }
+
+/* 預約頁：竹北、彰化兩間診所並排，班表佔整排 */
+.two-clinics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.two-clinics > * { min-width: 0; }
+.two-clinics .schedule-panel { grid-column: 1 / -1; }
+.clinic-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 760px) { .two-clinics { grid-template-columns: minmax(0, 1fr); } }
